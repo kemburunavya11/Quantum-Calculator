@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quantum Calc - A premium, modern, glassmorphic calculator with standard/scientific modes, interactive calculation history, and smooth animations.">
+    <title>Quantum Calc - Premium Modern Calculator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="background-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="calculator-app">
+        <!-- Calculator Header -->
+        <header class="calculator-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">QuantumCalc</span>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle light/dark theme">
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+                <button id="history-toggle" class="icon-btn" title="View History" aria-label="Toggle calculation history">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5M12 7v5l4 2"></path>
+                    </svg>
+                </button>
+                <button id="mode-toggle" class="text-toggle-btn" title="Toggle Advanced Mode" aria-label="Toggle scientific calculator">
+                    <span>Sci</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Calculator Display Screen -->
+        <section class="calculator-screen">
+            <div id="display-expression" class="expression-display" aria-live="polite"></div>
+            <div class="result-container">
+                <span class="equals-sign">=</span>
+                <div id="display-result" class="result-display" aria-live="polite">0</div>
+            </div>
+        </section>
+
+        <!-- Calculator Keypad Container -->
+        <section class="calculator-keypad">
+            <!-- Scientific Sub-panel (hidden/revealed on toggle) -->
+            <div id="scientific-panel" class="scientific-keys collapsed">
+                <button id="key-sin" class="key scientific" data-action="sin">sin</button>
+                <button id="key-cos" class="key scientific" data-action="cos">cos</button>
+                <button id="key-tan" class="key scientific" data-action="tan">tan</button>
+                <button id="key-sqrt" class="key scientific" data-action="sqrt">√</button>
+                <button id="key-power" class="key scientific" data-action="power">xʸ</button>
+                <button id="key-log" class="key scientific" data-action="log">log</button>
+                <button id="key-ln" class="key scientific" data-action="ln">ln</button>
+                <button id="key-pi" class="key scientific" data-action="pi">π</button>
+                <button id="key-e" class="key scientific" data-action="e">e</button>
+                <button id="key-open-paren" class="key scientific" data-action="paren-open">(</button>
+                <button id="key-close-paren" class="key scientific" data-action="paren-close">)</button>
+                <button id="key-factorial" class="key scientific" data-action="factorial">x!</button>
+            </div>
+
+            <!-- Standard Keys Grid -->
+            <div class="standard-keys">
+                <!-- Row 1: Actions -->
+                <button id="key-clear" class="key action" data-action="clear">AC</button>
+                <button id="key-backspace" class="key action" data-action="backspace" aria-label="backspace">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM18 9l-6 6M12 9l6 6"></path>
+                    </svg>
+                </button>
+                <button id="key-percentage" class="key action" data-action="percentage">%</button>
+                <button id="key-divide" class="key operator" data-action="divide">÷</button>
+
+                <!-- Row 2: 7, 8, 9, Multiply -->
+                <button id="key-7" class="key number" data-value="7">7</button>
+                <button id="key-8" class="key number" data-value="8">8</button>
+                <button id="key-9" class="key number" data-value="9">9</button>
+                <button id="key-multiply" class="key operator" data-action="multiply">×</button>
+
+                <!-- Row 3: 4, 5, 6, Subtract -->
+                <button id="key-4" class="key number" data-value="4">4</button>
+                <button id="key-5" class="key number" data-value="5">5</button>
+                <button id="key-6" class="key number" data-value="6">6</button>
+                <button id="key-subtract" class="key operator" data-action="subtract">−</button>
+
+                <!-- Row 4: 1, 2, 3, Add -->
+                <button id="key-1" class="key number" data-value="1">1</button>
+                <button id="key-2" class="key number" data-value="2">2</button>
+                <button id="key-3" class="key number" data-value="3">3</button>
+                <button id="key-add" class="key operator" data-action="add">+</button>
+
+                <!-- Row 5: Toggle-sign, 0, Decimal, Equal -->
+                <button id="key-toggle-sign" class="key number" data-action="toggle-sign">±</button>
+                <button id="key-0" class="key number" data-value="0">0</button>
+                <button id="key-decimal" class="key number" data-value=".">.</button>
+                <button id="key-equals" class="key equals" data-action="calculate">=</button>
+            </div>
+        </section>
+
+        <!-- Calculation History Slide-out Panel -->
+        <aside id="history-panel" class="history-panel hidden" aria-label="Calculation History">
+            <div class="history-header">
+                <h3>History</h3>
+                <button id="clear-history" class="text-btn">Clear All</button>
+            </div>
+            <div id="history-list" class="history-list">
+                <div class="empty-history-msg">No calculations yet</div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Main Logic Script -->
+    <script src="script.js" defer></script>
+</body>
+</html>
